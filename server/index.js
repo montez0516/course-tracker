@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import courseRouter from "./routes/CourseRoutes.js";
+import assigmentRouter from "./routes/AssignmentRoutes.js";
 
 dotenv.config();
 
@@ -15,6 +16,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/courses", courseRouter);
+app.use("/api/assignments", assigmentRouter);
 
 app.get("/api/health", (req, res) => {
   return res.json({
