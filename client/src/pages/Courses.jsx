@@ -39,9 +39,12 @@ function Courses() {
 
     return (
         <div id="courses">
-            {courses.map((obj) => (
-                <CourseCard key={obj._id} name={obj.name} code={obj.code} color={obj.color} />
-            ))}
+            <div id="page-header">Courses</div>
+            <div id="courses-grid">
+                {courses.map((obj) => (
+                    <CourseCard key={obj._id} name={obj.name} code={obj.code} color={obj.color} />
+                ))}
+            </div>
         </div>
     )
 }

@@ -1,10 +1,10 @@
 function CourseCard(props) {
     return (
         <div className="course-card" style={{ backgroundColor: props.color }}>
-            <div>
+            <div className="top">
                 <span>{props.name}</span>
             </div>
-            <div>
+            <div className="bottom">
                 <span>{props.code}</span>
             </div>
         </div>

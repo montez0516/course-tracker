@@ -7,33 +7,88 @@
     padding: 0.5em;
 }
 
-#navbar>div {
+#navbar > a{
     width: calc(100% / 3);
+    height: 100%;
+}
+
+#navbar > a > div {
+    width: 100%;
     height: 100%;
     padding: 0.5em;
     text-align: center;
     align-content: center;
-    background-color: lightgrey;
     border-radius: 10px;
+    backdrop-filter: brightness(200%);
 }
 
 #navbar>div:hover {
     filter: brightness(80%);
+    cursor: pointer;
+}
+
+#navbar > a {
+    text-decoration: none;
+    color: black;
+    font-family: sans-serif;
+    font-size: 12pt;
+    font-weight: bold;
+}
+
+#pages{
+    width: 100vw;
+    height: 90vh;
+}
+
+#page-header{
+    width: 100%;
+    height: 5%;
+    align-content: center;
+    backdrop-filter: brightness(200%);
+    border-radius: 10px;
+    padding-left: 1.5rem;
+    font-size: 20pt;
+    font-family: sans-serif;
 }
 
 #courses {
-    width: 100vw;
-    height: 90vh;
+    width: 100%;
+    height: 100%;
     padding: 0.5em;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, 30%);
 }
 
+#courses-grid{
+    width: 100%;
+    height: 95%;
+    padding: 4rem 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 15%);
+    grid-template-rows: repeat(auto-fit, 30%);
+}
 
 .course-card {
     display: flex;
     flex-direction: column;
-    width: 25%;
-    height: calc(100% / 3);
     border-radius: 10px;
+    padding: 1.25rem;
+    font-family: sans-serif;
+    font-size: 12pt;
+}
+
+.course-card:hover
+{
+    filter: brightness(80%);
+    cursor: pointer;
+}
+
+.course-card > div{
+    width: 100%;
+    height: 50%;
+    font-weight: bolder;
+}
+
+.course-card .bottom{
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
 }
