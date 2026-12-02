@@ -23,10 +23,13 @@ router.post("/", async (req, res) => {
         if (!mongoose.isObjectIdOrHexString(course))
             return res.status(400).json({ message: "Course ID is not valid" });
 
-        if (!Course.exists({ _id: course }))
+        if (!await Course.exists({ _id: course }))
             return res.status(404).json({ message: "Course could not be found for assignment" });
 
         const assignment = await Assignment.create({ course, title, description, dueDate, priority, completed });
+
+        await assignment.populate("course");
+
         return res.status(201).json(assignment);
 
     }
@@ -73,16 +76,17 @@ router.put("/:id", async (req, res) => {
             if (!mongoose.isObjectIdOrHexString(course))
                 return res.status(400).json({ message: "Course ID is not valid" });
 
-            if (!Course.exists({ _id: course }))
+            if (!await Course.exists({ _id: course }))
                 return res.status(404).json({ message: "Course could not be found for assignment" });
         }
 
         const assignment = await Assignment.findByIdAndUpdate(assignmentID,
             { $set: { course, title, description, dueDate, priority, completed } },
-            { new: true, runValidators: true });
+            { new: true, runValidators: true }).populate("course");
 
         if (!assignment)
             return res.status(404).json({ message: "Assignment with ID could not be found" });
+
 
         return res.status(200).json(assignment);
     }
