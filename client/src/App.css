@@ -7,12 +7,12 @@
     padding: 0.5em;
 }
 
-#navbar > a{
+#navbar>a {
     width: calc(100% / 3);
     height: 100%;
 }
 
-#navbar > a > div {
+#navbar>a>div {
     width: 100%;
     height: 100%;
     padding: 0.5em;
@@ -22,12 +22,12 @@
     backdrop-filter: brightness(200%);
 }
 
-#navbar>div:hover {
+#navbar>a>div:hover {
     filter: brightness(80%);
     cursor: pointer;
 }
 
-#navbar > a {
+#navbar>a {
     text-decoration: none;
     color: black;
     font-family: sans-serif;
@@ -35,20 +35,27 @@
     font-weight: bold;
 }
 
-#pages{
+#pages {
     width: 100vw;
     height: 90vh;
 }
 
-#page-header{
+#page-header {
     width: 100%;
-    height: 5%;
-    align-content: center;
-    backdrop-filter: brightness(200%);
+    height: 10%;
+    display: flex;
+    flex-direction: row;
+    gap: 80%;
+    align-items: center;
+    backdrop-filter: brightness(80%);
     border-radius: 10px;
     padding-left: 1.5rem;
     font-size: 20pt;
     font-family: sans-serif;
+}
+
+#page-header>#form-button {
+    text-align: center;
 }
 
 #courses {
@@ -57,17 +64,21 @@
     padding: 0.5em;
 }
 
-#courses-grid{
+#courses-grid {
     width: 100%;
-    height: 95%;
+    height: 90%;
     padding: 4rem 1.5rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, 15%);
-    grid-template-rows: repeat(auto-fit, 30%);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-auto-rows: 50%;
+    gap: 1.25rem;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .course-card {
     display: flex;
+    height: 100%;
     flex-direction: column;
     border-radius: 10px;
     padding: 1.25rem;
@@ -75,20 +86,104 @@
     font-size: 12pt;
 }
 
-.course-card:hover
-{
+.course-card:hover {
     filter: brightness(80%);
     cursor: pointer;
 }
 
-.course-card > div{
+.course-card>div {
     width: 100%;
     height: 50%;
     font-weight: bolder;
 }
 
-.course-card .bottom{
+.course-card .bottom {
     display: flex;
     flex-direction: column;
     justify-content: end;
+}
+
+#course-form {
+    width: 100%;
+    height: 90%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    padding-block: 0.5em;
+
+}
+
+#course-form>.template-card {
+    width: 25%;
+    height: 100%;
+}
+
+#course-form>.template-card>div {
+    width: 100%;
+    height: 50%;
+}
+
+#course-form>.template-card>.top {
+    border-radius: 10px 10px 0 0;
+}
+
+#course-form>.template-card>.bottom {
+    background-color: dimgrey;
+    border-radius: 0 0 10px 10px;
+}
+
+#course-form>.template-card>.bottom>.course-info {
+    flex-grow: 1;
+    padding: 0.5em;
+}
+
+#course-form>.template-card>.bottom>.course-info>div {
+    width: 100%;
+}
+
+#course-form>.template-card>.bottom>.course-info>div>input {
+    border: none;
+    background-color: transparent;
+    color: white;
+    cursor: text;
+
+}
+
+#course-form>.template-card>.bottom>.course-info>div>input:hover {
+    text-decoration: underline;
+}
+
+#course-form>.template-card>.bottom>.course-info>div>input:focus {
+    outline: none;
+    text-decoration: none;
+}
+
+#course-form>.template-card>.bottom>.course-info>.name>input {
+    font-size: 24pt;
+    font-weight: bold;
+}
+
+#course-form>.template-card>.bottom>.course-info>:not(:first-child) {
+    padding-left: 0.5em;
+}
+
+#course-form>.template-card>.bottom>.course-info>:not(:first-child)>input {
+    color: lightgrey !important;
+    font-size: 12pt;
+}
+
+#course-form>.template-card>.bottom>.form-submit {
+    align-self: flex-end;
+    width: 100%;
+    flex-shrink: 0;
+    padding-inline: 0.5em;
+}
+
+#course-form>.template-card>.bottom>.form-submit>button {
+    background-color: grey;
+    padding: 0.5em;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-family: sans-serif;
 }
