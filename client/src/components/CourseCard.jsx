@@ -1,6 +1,6 @@
 import CourseOptions from "./CourseOptions";
 
-function CourseCard({ name, code, color, onEdit, onDelete }) {
+function CourseCard({ name, code, instructor, color, onEdit, onDelete }) {
     return (
         <div className="course-card" style={{ backgroundColor: color }}>
             <div className="left">
@@ -10,6 +10,7 @@ function CourseCard({ name, code, color, onEdit, onDelete }) {
                 </div>
                 <div className="bottom">
                     <span>{code}</span>
+                    {instructor && (<span>{instructor}</span>)}
                 </div>
             </div>
             <div className="right">

@@ -1,0 +1,49 @@
+#assignments-display {
+    width: 100%;
+    height: 100%;
+}
+
+.assignment-card {
+    padding: 1.25rem;
+    border-radius: 10px;
+    background-color: grey;
+    display: flex;
+    flex-direction: row;
+}
+
+.assignment-card:hover {
+    filter: brightness(80%);
+}
+
+.assignment-card>div {
+    height: 100%;
+}
+
+.assignment-card>.left {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    font-size: 1.25rem;
+}
+
+.assignment-card>.left>.top {
+    display: flex;
+    flex-direction: column;
+}
+
+.assignment-card>.left>.top>.description {
+    padding-inline: 0.5rem;
+    color: darkgrey;
+    font-size: 1rem;
+}
+
+.assignment-card>.left>.bottom {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
+
+.assignment-card>.left>.top>.completed {
+    text-decoration: line-through;
+}

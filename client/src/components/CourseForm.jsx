@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { createCourse, updateCourse, getCourse } from "../services/api";
+import { create } from "axios";
 
 
 function CourseForm({ courseID, onSubmit }) {
@@ -32,8 +33,12 @@ function CourseForm({ courseID, onSubmit }) {
 
     const handleFormSubmit = async () => {
         try {
-            const course = await createCourse(tempInfo);
-            onSubmit(course);
+            let course = undefined;
+            if (courseInfo._id)
+                course = await updateCourse(courseInfo._id, tempInfo);
+            else
+                course = await createCourse(tempInfo);
+            onSubmit(courseInfo._id, course);
         }
         catch (e) {
             setError(e.response?.data?.message || "Failed to create course");
