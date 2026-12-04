@@ -2,17 +2,18 @@ import { useState, useEffect } from "react";
 import { createCourse, updateCourse, getCourse } from "../services/api";
 
 
-function CourseForm({ courseID }) {
+function CourseForm({ courseID, onSubmit }) {
     const [courseInfo, setCourseInfo] = useState({});
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
-
+    const [tempInfo, setTempInfo] = useState({});
     useEffect(() => {
         if (courseID) {
             (async () => {
                 try {
                     const info = await getCourse(courseID);
                     setCourseInfo(info);
+                    setTempInfo(info);
                 }
                 catch (e) {
                     setError(
@@ -29,6 +30,16 @@ function CourseForm({ courseID }) {
         }
     }, []);
 
+    const handleFormSubmit = async () => {
+        try {
+            const course = await createCourse(tempInfo);
+            onSubmit(course);
+        }
+        catch (e) {
+            setError(e.response?.data?.message || "Failed to create course");
+        }
+    }
+
     if (isLoading)
         return <h1>Loading...</h1>;
 
@@ -42,17 +53,17 @@ function CourseForm({ courseID }) {
                 <div className="bottom">
                     <div className="course-info">
                         <div className="name">
-                            <input type="text" name="course-name" id="course-name" placeholder="Enter Course Name..." maxLength={100} />
+                            <input type="text" name="course-name" id="course-name" placeholder="Enter Course Name..." maxLength={100} value={tempInfo.name} onChange={(e) => { setTempInfo(prev => ({ ...prev, name: e.target.value })) }} />
                         </div>
                         <div className="code">
-                            <input type="text" name="course-code" id="course-code" placeholder="Enter Course Code..." maxLength={20} />
+                            <input type="text" name="course-code" id="course-code" placeholder="Enter Course Code..." maxLength={20} value={tempInfo.code} onChange={(e) => { setTempInfo(prev => ({ ...prev, code: e.target.value })) }} />
                         </div>
                         <div className="instructor">
-                            <input type="text" name="course-instructor" id="course-instructor" placeholder="Enter Course Instructor Name..." maxLength={100} />
+                            <input type="text" name="course-instructor" id="course-instructor" placeholder="Enter Course Instructor Name..." maxLength={100} value={tempInfo.instructor} onChange={(e) => { setTempInfo(prev => ({ ...prev, instructor: e.target.value })) }} />
                         </div>
                     </div>
                     <div className="form-submit">
-                        <button type="submit">{courseInfo ? <span>Change Course</span> : <span>Create Course</span>}</button>
+                        <button type="submit" onClick={handleFormSubmit}>{courseInfo._id ? <span>Change Course</span> : <span>Create Course</span>}</button>
                     </div>
                 </div>
             </div>

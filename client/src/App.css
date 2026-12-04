@@ -45,11 +45,11 @@
     height: 10%;
     display: flex;
     flex-direction: row;
-    gap: 80%;
+    justify-content: space-between;
     align-items: center;
     backdrop-filter: brightness(80%);
     border-radius: 10px;
-    padding-left: 1.5rem;
+    padding-inline: 1.5rem;
     font-size: 20pt;
     font-family: sans-serif;
 }
@@ -79,7 +79,7 @@
 .course-card {
     display: flex;
     height: 100%;
-    flex-direction: column;
+    flex-direction: row;
     border-radius: 10px;
     padding: 1.25rem;
     font-family: sans-serif;
@@ -91,16 +91,78 @@
     cursor: pointer;
 }
 
-.course-card>div {
+.course-card>.left {
+    display: flex;
+    flex-direction: column;
+    flex: 8;
+}
+
+.course-card>.left>div {
     width: 100%;
     height: 50%;
     font-weight: bolder;
 }
 
-.course-card .bottom {
+.course-card>.left>.bottom {
     display: flex;
     flex-direction: column;
     justify-content: end;
+}
+
+
+.course-card>.right {
+    --icon-size: 2.5rem;
+
+    width: var(--icon-size);
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.course-options {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.course-options>.action {
+    width: var(--icon-size);
+    height: var(--icon-size);
+    flex-shrink: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    backdrop-filter: brightness(80%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 0.5rem;
+}
+
+.course-options>.action>img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.course-options>.edit-icon,
+.course-options>.delete-icon {
+    transform-origin: top;
+    transform: scaleY(0);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 0.25s ease,
+        opacity 0.2s ease,
+        visibility 0.25s;
+}
+
+.course-options:hover>.action {
+    transform: scaleY(1);
+    opacity: 1;
+    visibility: visible;
 }
 
 #course-form {
@@ -114,8 +176,9 @@
 }
 
 #course-form>.template-card {
-    width: 25%;
+    width: clamp(280px, 35vw, 500px);
     height: 100%;
+    max-width: 100%;
 }
 
 #course-form>.template-card>div {

@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const api = axios.create({ baseURL: "http://localhost:3000/api", headers: { "Content-Type": "application/json" } });
+const api = axios.create({ baseURL: `http://${window.location.hostname}:3000/api`, headers: { "Content-Type": "application/json" } });
 
 async function getCourses() {
     const response = await api.get("/courses");
