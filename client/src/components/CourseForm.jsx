@@ -52,11 +52,11 @@ function CourseForm({ courseID, onSubmit }) {
         return <p>{error}</p>;
 
     return (
-        <div id="course-form">
+        <div id="course-form" className="page-form">
             <div className="template-card">
                 <div className="top" style={{ backgroundColor: courseInfo.color || "lightgrey" }}></div>
                 <div className="bottom">
-                    <div className="course-info">
+                    <div className="form-info">
                         <div className="name">
                             <input type="text" name="course-name" id="course-name" placeholder="Enter Course Name..." maxLength={100} value={tempInfo.name} onChange={(e) => { setTempInfo(prev => ({ ...prev, name: e.target.value })) }} />
                         </div>

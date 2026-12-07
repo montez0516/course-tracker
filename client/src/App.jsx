@@ -7,7 +7,7 @@ import Courses from './pages/Courses';
 import Assignments from './pages/Assignments';
 
 import './App.css'
-
+import './styles/Pages.css'
 function App() {
 
   return (
