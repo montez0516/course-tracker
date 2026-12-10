@@ -1,8 +1,9 @@
-function Form({ children, onSubmit }) {
+function Form({ children, onSubmit, isSubmitting, submitLabel, error, className }) {
     return (
-        <form action="" onSubmit={onSubmit}>
+        <form onSubmit={onSubmit} className={className}>
             {children}
-            <button type="submit">Submit</button>
+            {error && <p>{error}</p>}
+            <button type="submit" disabled={isSubmitting}>{isSubmitting ? "Submitting..." : submitLabel ?? "Submit"}</button>
         </form>
     )
 
