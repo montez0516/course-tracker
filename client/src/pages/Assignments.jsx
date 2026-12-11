@@ -41,7 +41,6 @@ function Assignments({showForm, toggleShowForm}) {
         <div id="assignments" className="page">
             {showForm ? <AssignmentForm assignmentID={assignmentID} onSubmit={handleAssignmentEvent}/> : 
             (
-                <div id="assignments-display">
                     <Grid>
                         {assignments.map((a) => (
                             <AssignmentCard key={a._id}
@@ -64,7 +63,6 @@ function Assignments({showForm, toggleShowForm}) {
                             />
                         ))}
                     </Grid>
-                </div>
             )}
         </div>
     )

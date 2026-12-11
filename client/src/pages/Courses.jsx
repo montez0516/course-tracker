@@ -51,7 +51,6 @@ function Courses({showForm, toggleShowForm}) {
     return (
         <div id="courses" className="page">
             {showForm ? <CourseForm courseID={courseID} onSubmit={handleCourseEvent} /> : (
-                <div id="courses-grid">
                     <Grid>
                         {courses.map((obj) => (
                             <CourseCard
@@ -73,7 +72,6 @@ function Courses({showForm, toggleShowForm}) {
                             />
                         ))}
                     </Grid>
-                </div>
             )}
         </div>
     )

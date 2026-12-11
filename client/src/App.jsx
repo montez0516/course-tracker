@@ -10,7 +10,7 @@ import Assignments from './pages/Assignments';
 import './App.css'
 
 function App() {
-  const [page, setPage] = useState(window.location.href.split("/").pop());
+  const [page, setPage] = useState(window.location.href.split("/").pop() || "Dashboard");
   const [showForm, setShowForm] = useState(false);
   const {theme, toggleTheme} = useTheme();
   return (
@@ -23,8 +23,8 @@ function App() {
           <Route path="/assignments" element={<Assignments showForm={showForm} toggleShowForm={() => {setShowForm(!showForm)}}/>} />
           <Route path="*" element={<h1>Page Not Found</h1>} />
         </Routes>
-        <NavBar onPageChange={(page) => {setShowForm(false); setPage(page);}}/>
       </div>
+      <NavBar onPageChange={(page) => {setShowForm(false); setPage(page);}}/>
     </>
   )
 }

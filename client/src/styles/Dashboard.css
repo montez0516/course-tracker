@@ -1,0 +1,119 @@
+#dashboard{
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#dashboard .stat-card {
+    min-width: 0;
+    min-height: 140px;
+
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+#dashboard .stat-card > .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+#dashboard .stat-title {
+    font-size: var(--font-size-lg);
+    color: var(--text-secondary);
+}
+
+#dashboard .stat-image {
+    width: clamp(24px, 3vw, 48px);
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#dashboard .stat-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+#dashboard .stat-card > .bottom {
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+
+    display: flex;
+    align-items: flex-end;
+}
+
+#dashboard .stat-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+#dashboard-progress{
+    width:100%;
+    min-width: 0;
+    min-height: 140px;
+    padding: 1.25rem;
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}
+
+.progress-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: var(--font-size-lg);
+    font-weight: 600;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+
+    background-color: var(--bg-tertiary);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: var(--text-primary);
+    border-radius: inherit;
+
+    transition: width 300ms ease;
+}
+
+.progress-caption {
+    color: var(--text-secondary);
+    font-size: var(--font-size-sm);
+}
+
+#dashboard-feed{
+    width:100%;
+    min-width: 0;
+    min-height: 140px;
+    padding: 1.25rem;
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+}

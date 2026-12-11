@@ -4,7 +4,7 @@ function AssignmentCard({ course, title, description, dueDate, priority, complet
 
 
     return (
-        <div className="card">
+        <div className="card" style={{backgroundColor:course.color || ""}}>
             <div className="left">
                 <div className="top">
                     <span className={completed && "completed"}>{title}</span>
