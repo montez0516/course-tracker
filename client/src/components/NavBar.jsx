@@ -1,19 +1,21 @@
 import { NavLink } from "react-router-dom";
 
-function NavBar() {
+import "../styles/NavBar.css";
+
+function NavBar({onPageChange}) {
     return (
         <div id="navbar">
-                <NavLink to="/">
+                <NavLink to="/" onClick={() => onPageChange("Dashboard")}>
                     <div>
                         Dashboard
                     </div>
                 </NavLink>
-                <NavLink to="/courses">
+                <NavLink to="/courses" onClick={() => onPageChange("Courses")}>
                     <div>
                         Courses
                     </div>
                 </NavLink>
-                <NavLink to="/assignments">
+                <NavLink to="/assignments" onClick={() => onPageChange("Assignments")}>
                     <div>
                         Assignments
                     </div>

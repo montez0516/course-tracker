@@ -1,77 +1,81 @@
 import { useState, useEffect } from "react";
 import { createCourse, updateCourse, getCourse } from "../services/api";
-import { create } from "axios";
-
+import useForm from "../hooks/useForm";
 
 function CourseForm({ courseID, onSubmit }) {
-    const [courseInfo, setCourseInfo] = useState({});
     const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState("");
-    const [tempInfo, setTempInfo] = useState({});
+    const [err, setError] = useState("");
+    const { values, setValues, isSubmitting, error, handleOnChange, handleSubmit, reset } = useForm(
+            {
+                name:"",
+                code:"",
+                instructor:"",
+                color:""
+            }, submitCourse);
+            
+    async function submitCourse(data){
+            let course;
+            if (courseID)
+                course = await updateCourse(courseID, data);
+            else
+                course = await createCourse(data);
+            onSubmit?.(courseID, course);
+    }
+    
     useEffect(() => {
-        if (courseID) {
-            (async () => {
-                try {
+        async function loadFormData() {
+            try {
+                if (courseID) {
                     const info = await getCourse(courseID);
-                    setCourseInfo(info);
-                    setTempInfo(info);
+
+                    setValues({
+                        name:info.name,
+                        code:info.code,
+                        instructor:info.instructor,
+                        color:info.color
+                    });
                 }
-                catch (e) {
-                    setError(
-                        e.response?.data?.message || "Failed to retrieve course"
-                    );
-                }
-                finally {
-                    setIsLoading(false);
-                }
-            })();
+            }
+            catch (e) {
+                setError(
+                    e.response?.data?.message ||
+                    e.message ||
+                    "Failed to load form data"
+                );
+            }
+            finally{
+                setIsLoading(false);
+            }
         }
-        else {
-            setIsLoading(false);
-        }
+
+        loadFormData();
     }, []);
 
-    const handleFormSubmit = async () => {
-        try {
-            let course = undefined;
-            if (courseInfo._id)
-                course = await updateCourse(courseInfo._id, tempInfo);
-            else
-                course = await createCourse(tempInfo);
-            onSubmit(courseInfo._id, course);
-        }
-        catch (e) {
-            setError(e.response?.data?.message || "Failed to create course");
-        }
-    }
+        if (isLoading)
+            return <h1>Loading...</h1>;
+        
+        if (error)
+            return <p>{error}</p>;
 
-    if (isLoading)
-        return <h1>Loading...</h1>;
-
-    if (error)
-        return <p>{error}</p>;
-
+        if(err)
+            return <p>{err}</p>
     return (
         <div id="course-form" className="page-form">
-            <div className="template-card">
-                <div className="top" style={{ backgroundColor: courseInfo.color || "lightgrey" }}></div>
-                <div className="bottom">
-                    <div className="form-info">
-                        <div className="name">
-                            <input type="text" name="course-name" id="course-name" placeholder="Enter Course Name..." maxLength={100} value={tempInfo.name} onChange={(e) => { setTempInfo(prev => ({ ...prev, name: e.target.value })) }} />
-                        </div>
-                        <div className="code">
-                            <input type="text" name="course-code" id="course-code" placeholder="Enter Course Code..." maxLength={20} value={tempInfo.code} onChange={(e) => { setTempInfo(prev => ({ ...prev, code: e.target.value })) }} />
-                        </div>
-                        <div className="instructor">
-                            <input type="text" name="course-instructor" id="course-instructor" placeholder="Enter Course Instructor Name..." maxLength={100} value={tempInfo.instructor} onChange={(e) => { setTempInfo(prev => ({ ...prev, instructor: e.target.value })) }} />
-                        </div>
-                    </div>
-                    <div className="form-submit">
-                        <button type="submit" onClick={handleFormSubmit}>{courseInfo._id ? <span>Change Course</span> : <span>Create Course</span>}</button>
-                    </div>
+            <form onSubmit={handleSubmit}>
+                <div className="name">
+                    <input type="text" name="name" id="name" placeholder="Enter Course Name..." maxLength={100} required value={values.name} onChange={handleOnChange} />
                 </div>
-            </div>
+                <div className="code">
+                    <input type="text" name="code" id="code" placeholder="Enter Course Code..." maxLength={20} required value={values.code} onChange={handleOnChange} />
+                </div>
+                <div className="instructor">
+                    <input type="text" name="instructor" id="instructor" placeholder="Enter Course Instructor Name..." maxLength={100} value={values.instructor} onChange={handleOnChange} />
+                </div>
+                <div className="color">
+                    <input type="color" name="color" id="color" value={values.color} onChange={handleOnChange}/>
+                </div>
+                <button type="submit" >{isSubmitting ? "Submitting" : "Submit"}</button>
+            </form>
         </div>
     )
 }

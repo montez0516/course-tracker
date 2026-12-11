@@ -1,11 +1,10 @@
-import { useState, useEffect } from "react";
+import CardOptions from "./CardOptions";
 
-
-function AssignmentCard({ course, title, description, dueDate, priority, completed, onClick }) {
+function AssignmentCard({ course, title, description, dueDate, priority, completed, onEdit, onDelete }) {
 
 
     return (
-        <div className="assignment-card">
+        <div className="card">
             <div className="left">
                 <div className="top">
                     <span className={completed && "completed"}>{title}</span>
@@ -14,12 +13,14 @@ function AssignmentCard({ course, title, description, dueDate, priority, complet
                     </div>
                 </div>
                 <div className="bottom">
-                    <span>{course.code}</span>
+                    <span>{course.code} {course.instructor}</span>
                     |
-                    <span>{new Date(dueDate).toLocaleString()}</span>
+                    <span className="dueDate">{new Date(dueDate).toLocaleString()}</span>
                 </div>
             </div>
-            <div className="right"></div>
+            <div className="right">
+                <CardOptions onEdit={onEdit} onDelete={onDelete}/>
+            </div>
         </div>
     )
 }

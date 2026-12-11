@@ -4,12 +4,15 @@ import Grid from "../components/Grid";
 import CourseCard from "../components/CourseCard";
 import CourseForm from "../components/CourseForm";
 
-function Courses() {
+import "../styles/Courses.css";
+
+
+function Courses({showForm, toggleShowForm}) {
     const [courses, setCourses] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState("");
-    const [showForm, setShowForm] = useState(false);
     const [courseID, setCourseID] = useState("");
+
     useEffect(() => {
         (async () => {
 
@@ -33,7 +36,7 @@ function Courses() {
             setCourses(prev => (prev.map((c) => c._id == id ? course : c)));
         else
             setCourses(prev => [...prev, course]);
-        setShowForm(false);
+        toggleShowForm();
         setCourseID("");
     }
 
@@ -47,10 +50,6 @@ function Courses() {
 
     return (
         <div id="courses" className="page">
-            <div id="page-header">
-                <span>Courses</span>
-                <div id="form-button" onClick={() => { if (showForm) setCourseID(""); setShowForm(!showForm) }}>{showForm ? <span>Cancel</span> : <span>+ Add Course</span>}</div>
-            </div>
             {showForm ? <CourseForm courseID={courseID} onSubmit={handleCourseEvent} /> : (
                 <div id="courses-grid">
                     <Grid>
@@ -61,7 +60,7 @@ function Courses() {
                                 code={obj.code}
                                 instructor={obj.instructor}
                                 color={obj.color}
-                                onEdit={() => { setCourseID(obj._id); setShowForm(true); }}
+                                onEdit={() => { setCourseID(obj._id); toggleShowForm(true); }}
                                 onDelete={async () => {
                                     try {
                                         await deleteCourse(obj._id);

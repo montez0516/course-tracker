@@ -1,8 +1,8 @@
-import CourseOptions from "./CourseOptions";
+import CardOptions from "./CardOptions";
 
 function CourseCard({ name, code, instructor, color, onEdit, onDelete }) {
     return (
-        <div className="course-card" style={{ backgroundColor: color }}>
+        <div className="card" style={{ backgroundColor: color }}>
             <div className="left">
 
                 <div className="top">
@@ -14,7 +14,7 @@ function CourseCard({ name, code, instructor, color, onEdit, onDelete }) {
                 </div>
             </div>
             <div className="right">
-                <CourseOptions onEdit={onEdit} onDelete={onDelete} />
+                <CardOptions onEdit={onEdit} onDelete={onDelete} />
             </div>
         </div>
     )

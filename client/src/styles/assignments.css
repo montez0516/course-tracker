@@ -3,23 +3,11 @@
     height: 100%;
 }
 
-.assignment-card {
-    padding: 1.25rem;
-    border-radius: 10px;
-    background-color: grey;
-    display: flex;
-    flex-direction: row;
-}
-
-.assignment-card:hover {
-    filter: brightness(80%);
-}
-
-.assignment-card>div {
+.card>div {
     height: 100%;
 }
 
-.assignment-card>.left {
+.card>.left {
     flex-grow: 1;
     display: flex;
     flex-direction: column;
@@ -27,23 +15,77 @@
     font-size: 1.25rem;
 }
 
-.assignment-card>.left>.top {
+.card>.left>.top {
     display: flex;
     flex-direction: column;
 }
 
-.assignment-card>.left>.top>.description {
+.card>.left>.top>.description {
     padding-inline: 0.5rem;
-    color: darkgrey;
+    color: var(--text-primary);
     font-size: 1rem;
 }
 
-.assignment-card>.left>.bottom {
+.card>.left>.bottom {
     display: flex;
     flex-direction: row;
     gap: 10px;
 }
 
-.assignment-card>.left>.top>.completed {
+.card .dueDate{
+    color: var(--text-primary) !important;
+}
+
+.card>.left>.top>.completed {
     text-decoration: line-through;
+    color: green;
+}
+
+#assignment-form .title{
+    margin-bottom: -1.25rem;
+}
+
+#assignment-form #title{
+    width: 50%;
+    font-size: clamp(1rem, 2vw, 2rem);
+}
+
+#assignment-form .description{
+    height: max-content;
+}
+
+#assignment-form #description{
+    width: 50%;
+    min-height: 100px;
+    max-height: 250px;
+
+    padding: 0.75rem;
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: var(--font-md);
+    line-height: 1.5;
+    text-align: left;
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-sm);
+
+    cursor: text;
+    margin-bottom: 1.5rem;
+}
+
+#assignment-form .completed {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#assignment-form #completed {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--text-primary);
+    cursor: pointer;
 }

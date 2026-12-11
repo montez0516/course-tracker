@@ -5,9 +5,9 @@ import LightEditIcon from "../assets/light/edit.svg";
 import DarkDeleteIcon from "../assets/dark/delete.svg";
 import LightDeleteIcon from "../assets/light/delete.svg";
 
-function CourseOptions({ onEdit, onDelete }) {
+function CardOptions({ onEdit, onDelete }) {
     return (
-        <div className="course-options">
+        <div className="card-options">
             <div className="options-icon action">
                 <img src={DarkOptionsIcon} alt="options" />
             </div>
@@ -21,4 +21,4 @@ function CourseOptions({ onEdit, onDelete }) {
     )
 }
 
-export default CourseOptions;
+export default CardOptions;

@@ -1,49 +1,54 @@
 import { useState } from "react";
 
 function useForm(initialValues, onSubmit) {
+  const [values, setValues] = useState(initialValues);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
-    const [values, setValues] = useState(initialValues);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [error, setError] = useState("");
+  const handleOnChange = (e, key = "") => {
+    const { name, type } = e.target;
+    key = key || name;
 
+    if (!key) return;
 
-    const handleOnChange = (e, key = "") => {
-        const { name, type } = e.target;
-        key = key || name;
+    const value = type === "checkbox" ? e.target.checked : e.target.value;
 
-        if (!key)
-            return;
+    setValues((prev) => ({ ...prev, [key]: value }));
+  };
 
-        const value = type === "checkbox" ? e.target.checked : e.target.value;
+  const reset = () => {
+    setValues(initialValues);
+  };
 
-        setValues((prev) => ({ ...prev, [key]: value }));
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (isSubmitting) return;
+
+    setError("");
+    setIsSubmitting(true);
+
+    try {
+      await onSubmit(values);
+    } catch (e) {
+      setError(
+        e.response?.data?.message ||
+          e?.message ||
+          "Failed to handle form submit",
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-
-    const reset = () => {
-        setValues(initialValues);
-    }
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        if (isSubmitting)
-            return;
-
-        setError("");
-        setIsSubmitting(true);
-
-        try {
-            await onSubmit(values);
-        }
-        catch (e) {
-            setError(e.response?.data?.message || e?.message || "Failed to handle form submit");
-        }
-        finally {
-            setIsSubmitting(false);
-        }
-
-    }
-    return { values, isSubmitting, error, handleOnChange, handleSubmit, reset };
+  };
+  return {
+    values,
+    setValues,
+    isSubmitting,
+    error,
+    handleOnChange,
+    handleSubmit,
+    reset,
+  };
 }
 
 export default useForm;

@@ -1,0 +1,60 @@
+:root {
+    color-scheme: light;
+
+    /* Backgrounds */
+    --bg-primary: #ffffff;
+    --bg-secondary: #c5c5c5;
+    --bg-tertiary: #777777;
+    --bg-hover: #eeeeee;
+
+    /* Text */
+    --text-primary: #171717;
+    --text-secondary: #525252;
+    --text-muted: #737373;
+
+    /* Borders */
+    --border-primary: #d4d4d4;
+    --border-focus: #171717;
+
+    /* Buttons */
+    --button-bg: #171717;
+    --button-text: #ffffff;
+    --button-hover: #404040;
+
+    /* Inputs */
+    --input-bg: #ffffff;
+    --input-border: #d4d4d4;
+
+    /* Design */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    --shadow-sm: 0 2px 6px rgb(0 0 0 / 8%);
+    --transition: 150ms ease;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg-primary: #121212;
+    --bg-secondary: #1e1e1e;
+    --bg-tertiary: #2a2a2a;
+    --bg-hover: #333333;
+
+    --text-primary: #fafafa;
+    --text-secondary: #d4d4d4;
+    --text-muted: #a3a3a3;
+
+    --border-primary: #404040;
+    --border-focus: #fafafa;
+
+    --button-bg: #fafafa;
+    --button-text: #171717;
+    --button-hover: #d4d4d4;
+
+    --input-bg: #171717;
+    --input-border: #404040;
+
+    --shadow-sm: 0 2px 6px rgb(0 0 0 / 25%);
+}
