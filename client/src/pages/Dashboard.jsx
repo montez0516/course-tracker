@@ -5,6 +5,7 @@ import ProgressBar from "../components/ProgressBar";
 import AssignmentFeed from "../components/AssignmentFeed";
 import "../styles/Dashboard.css";
 import icon from "../assets/dark/edit.svg";
+import { isPastDate } from "../utils/dateUtils";
 
 function Dashboard() {
     const [courses, setCourses] = useState([]);
@@ -30,9 +31,18 @@ function Dashboard() {
         })();
     }, [])
 
+    const getCourseAssigments = (id) => {
+        return assignments.filter((a) => a.course._id == id);
+    }
+
     const completedCount = assignments.reduce((total, a) => total + (a.completed ? 1 : 0), 0);
     const pendingCount = assignments.length - completedCount;
-    const completionPercentage = assignments.length === 0 ? 0 : (completedCount / assignments.length) * 100;
+    const upcomingAssignments = assignments
+    .filter(a => !a.completed && !isPastDate(a.dueDate))
+    .sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
+    const overdueAssignments = assignments
+        .filter(a => !a.completed && isPastDate(a.dueDate))
+        .sort((a, b) => new Date(a.dueDate) - new Date(b.dueDate));
 
     if(isLoading)
         return <p>Loading...</p>
@@ -43,17 +53,28 @@ function Dashboard() {
     return (
         <div id="dashboard" className="page">
             <div className="stat-grid">
-                <StatCard title="Total Courses" quantity={courses.length} icon={icon}/>
-                <StatCard title="Total Assignments" quantity={assignments.length} icon={icon}/>
-                <StatCard title="Pending Assignments" quantity={pendingCount} icon={icon}/>
-                <StatCard title="Completed Assignments" quantity={completedCount} icon={icon}/>
+                <StatCard title="Total Courses" quantity={courses.length}/>
+                <StatCard title="Total Assignments" quantity={assignments.length}/>
+                <StatCard title="Pending Assignments" quantity={pendingCount}/>
+                <StatCard title="Completed Assignments" quantity={completedCount}/>
             </div>
             <div id="dashboard-progress">
-                <ProgressBar completed={completedCount} total={assignments.length} />
+                <ProgressBar title="Assignment Progress" completed={completedCount} total={assignments.length} />
             </div>
             <div id="dashboard-feed">
-                <AssignmentFeed uoFlag={true} assignments={assignments} />
-                <AssignmentFeed uoFlag={false} assignments={assignments} />
+                <AssignmentFeed className="upcoming-feed" title={"Upcoming Assignments"} assignments={upcomingAssignments} />
+                <AssignmentFeed className="overdue-feed" title={"Overdue Assignments"} assignments={overdueAssignments} />
+            </div>
+            <div id="dashboard-course-progress">
+                <div className="title">
+                    Progress by course
+                </div>
+                <div className="courses">
+                    {courses.map((c) => {
+                        const courseAssignments = getCourseAssigments(c._id);
+                        return (<ProgressBar title={c.code} color={c.color} completed={courseAssignments.reduce((total, a) => total + (a.completed ? 1 : 0), 0)} total={courseAssignments.length}/>)
+                        })}
+                </div>
             </div>
         </div>
     )

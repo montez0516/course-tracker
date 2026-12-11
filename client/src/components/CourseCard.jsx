@@ -10,7 +10,12 @@ function CourseCard({ name, code, instructor, color, onEdit, onDelete }) {
                 </div>
                 <div className="bottom">
                     <span>{code}</span>
-                    {instructor && (<span>{instructor}</span>)}
+                    {instructor && (
+                        <>
+                            ·
+                            <span>{instructor}</span>
+                        </>
+                        )}
                 </div>
             </div>
             <div className="right">

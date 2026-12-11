@@ -1,4 +1,4 @@
-function ProgressBar({ completed, total }) {
+function ProgressBar({ title, color, completed, total, hideFooter}) {
     const percentage = total === 0
         ? 0
         : (completed / total) * 100;
@@ -6,7 +6,7 @@ function ProgressBar({ completed, total }) {
     return (
         <div className="progress-container">
             <div className="progress-header">
-                <span>Assignment Progress</span>
+                <span className="title">{title}</span>
                 <span>{Math.round(percentage)}%</span>
             </div>
 
@@ -20,13 +20,14 @@ function ProgressBar({ completed, total }) {
             >
                 <div
                     className="progress-fill"
-                    style={{ width: `${percentage}%` }}
+                    style={{ width: `${percentage}%` , backgroundColor:color}}
                 />
             </div>
-
-            <span className="progress-caption">
-                {completed} of {total} assignments completed
-            </span>
+            {!hideFooter && (
+                <span className="progress-caption">
+                    {completed} of {total} assignments completed
+                </span>
+            )}
         </div>
     );
 }

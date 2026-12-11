@@ -13,7 +13,13 @@ function AssignmentCard({ course, title, description, dueDate, priority, complet
                     </div>
                 </div>
                 <div className="bottom">
-                    <span>{course.code} {course.instructor}</span>
+                    <span>{course.name}</span>
+                    {course.instructor && (
+                        <>
+                        ·
+                        <span>{course.instructor}</span>
+                        </>
+                    )}
                     |
                     <span className="dueDate">{new Date(dueDate).toLocaleString()}</span>
                 </div>

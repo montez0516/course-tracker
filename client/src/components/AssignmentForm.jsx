@@ -80,13 +80,13 @@ function AssignmentForm({ assignmentID, onSubmit }) {
                     <input type="text" name="title" id="title" required onChange={handleOnChange} placeholder="Enter assignment title..." value={values.title} maxLength={150}/>
                 </div>
                 <div className="description">
-                    <textarea name="description" id="description" required onChange={handleOnChange} placeholder="Enter assignment description..." value={values.description} maxLength={1000}></textarea>
+                    <textarea name="description" id="description" onChange={handleOnChange} placeholder="Enter assignment description..." value={values.description} maxLength={1000}></textarea>
                 </div>
                 <div className="courses">
                     <label htmlFor="courses">Courses</label>
                     <select name="course" id="courses" value={values.course} onChange={handleOnChange} required>
                         <option value="" disabled>Select a course</option>
-                        {courses && courses.map((c) => (<option key={c._id} value={c._id} >{c.code}</option>))}
+                        {courses && courses.map((c) => (<option key={c._id} value={c._id} >{c.name}</option>))}
                     </select>
                 </div>
                 <div className="dueDate">

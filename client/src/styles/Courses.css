@@ -18,11 +18,6 @@
     gap: 10px;
 }
 
-.card>.left>.bottom>:nth-child(2) {
-    color: var(--button-text);
-    font-size: 10pt;
-}
-
 .card>.right {
     width: var(--icon-size);
     height: 100%;
